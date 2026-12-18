@@ -1,3 +1,137 @@
-body {
-    background-color: skyblue;
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url(accueil.css);
+
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    color :#252424;
+    display: flex;
+    flex-direction: column;
+    font-family:"Montserrat", sans-serif;
+}
+
+html, body{
+  height: 100%; /*la page entière (html) + body doivent occuper 100% de la hauteur de l’écran sinon le navigateur laisse le body avoir la taille du contenu et non de l'écran*/
+}
+
+/* ------------------------HEADER---------------------- */
+header{
+    width: 100%;
+    background-color: #FECC00;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2vh 2vw;
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+    gap:1vw;
+}
+
+.logo img{
+    height: 2rem;
+}
+
+.buttons{
+    display: flex;
+    gap:2vw;
+}
+
+.buttons img{
+    height: 1.5rem;
+}
+
+/* ---------------------------FOOTER--------------------- */
+footer{
+    background-color: #2B2B2B;
+    color:white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2vh;
+    justify-content: space-between;
+    padding: 4vh 0;
+    margin-top: auto;
+}
+
+.logo_footer{
+    display: flex;
+    align-items: center;
+    gap:2vw;
+}
+
+.logo_footer img{
+    color: #FECC00;
+}
+
+.logo_footer img, .social_icons img{
+    height: 1.2rem;
+}
+
+.links{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap:3vh;  
+    margin: 6vh 0;
+}
+
+.footer_bottom, .links{
+    text-align: center;
+}
+
+.social_icons{
+    display: flex;
+    gap:4vw;
+}
+/* ------------------- TITLES----------------- */
+h1, h2, h3, h4, h5{
+    line-height: 1;
+    margin: 0;
+}
+
+h1{
+    font-size: 1.75rem;
+    font-weight: 900;
+}
+
+h2{
+    text-align: center;
+    font-weight: 800;
+}
+
+/* Ligne jaune au-dessus des titres */
+h2::before{
+    content:"";
+    display: block;
+    width: 20vw;
+    height: 0.2em;
+    background-color: #FECC00;
+    border-radius: 999px;
+    margin: 0 auto 0.35em;
+}
+
+h4{
+    font-size:1.2rem;
+}
+
+/* RESPONSIVE */
+@media (width >= 1024px){
+    section{
+        margin: 8vh 4vw 30vh;
+    }
+
+    header{
+        padding: 3vh 3vw;
+    }
+
+    h2::before{
+        width: 10vw;
+    }
 }

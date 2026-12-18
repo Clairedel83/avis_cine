@@ -1,0 +1,112 @@
+.sorties, .prochainement{
+    margin: 6vh 4vw;
+}
+
+
+
+/* CARROUSSEL */
+.carroussel{
+    --ecart: clamp(8px, 2vw, 24px);
+
+    display: flex;
+    align-items: stretch;
+    width: calc(100% - 8vw); 
+    gap: var(--ecart);
+    margin: 4vh auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.carroussel::-webkit-scrollbar{
+    display: none;
+}
+
+/* Trois cartes visibles, en tenant compte des deux espaces de 4vw */
+.carroussel img{
+    flex:0 0 calc((100% - 2 * var(--ecart)) / 3);
+    min-width: 0;
+    aspect-ratio: 2 / 3;
+    scroll-snap-align: start;
+    border-radius: 10px;
+}
+
+/* Boutons placés sous le carrousel. */
+.navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.navigation a{
+    padding: 10px;
+    border:1px solid black;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+.navigation button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    color: white;
+    background-color: black;
+    border: 1px solid black;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.navigation button:hover {
+    color:#FECC00;
+}
+
+.navigation button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* ----------------SECTION PROCHAINEMENT--------------- */
+.prochainement h2{
+    margin-bottom: 4vh;
+}
+
+.prochainement_affiche{
+    display: flex;
+    justify-content: center;  
+}
+
+.prochainement_affiche img{
+    width: 40%;
+    height: auto;
+}
+
+/* RESPONSIVE */
+@media (width >= 1024px){
+    .sorties{
+        margin: 8vh 4vw;
+    }
+
+    .prochainement{
+        margin: 6vh 4vw 15vh;
+    }
+
+    .sorties h2{
+        margin-bottom: 6vh;
+    }
+
+    .carroussel img {
+        flex-basis: calc((100% - 4 * var(--ecart)) / 5);
+    }
+
+    .prochainement_affiche img{
+        width: 30%;
+    }
+
+}
