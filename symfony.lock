@@ -35,6 +35,19 @@
             "./src/Migrations/.gitignore"
         ]
     },
+    "doctrine/mongodb-odm-bundle": {
+        "version": "5.6",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "5.5",
+            "ref": "cf200168ca13169d45a323f37dfd66589457442e"
+        },
+        "files": [
+            "./config/packages/doctrine_mongodb.yaml",
+            "./src/Document/.gitignore"
+        ]
+    },
     "phpunit/phpunit": {
         "version": "13.5",
         "recipe": {

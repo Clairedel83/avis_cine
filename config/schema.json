@@ -2636,6 +2636,641 @@
                 },
                 "additionalProperties": false
             },
+            "doctrine_mongodb": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "document_managers": {
+                        "$ref": "#/$defs/types/object_null",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/object_null_or_true",
+                            "properties": {
+                                "connection": {
+                                    "$ref": "#/$defs/types/scalar"
+                                },
+                                "database": {
+                                    "$ref": "#/$defs/types/scalar"
+                                },
+                                "logging": {
+                                    "$ref": "#/$defs/types/boolean",
+                                    "default": "%kernel.debug%"
+                                },
+                                "profiler": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/$defs/types/object_null",
+                                            "properties": {
+                                                "enabled": {
+                                                    "$ref": "#/$defs/types/boolean",
+                                                    "default": "%kernel.debug%"
+                                                },
+                                                "pretty": {
+                                                    "$ref": "#/$defs/types/boolean",
+                                                    "default": "%kernel.debug%"
+                                                }
+                                            },
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": [
+                                                "boolean"
+                                            ]
+                                        }
+                                    ],
+                                    "default": {
+                                        "enabled": "%kernel.debug%",
+                                        "pretty": "%kernel.debug%"
+                                    }
+                                },
+                                "default_document_repository_class": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": "Doctrine\\ODM\\MongoDB\\Repository\\DocumentRepository"
+                                },
+                                "default_gridfs_repository_class": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": "Doctrine\\ODM\\MongoDB\\Repository\\DefaultGridFSRepository"
+                                },
+                                "repository_factory": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": "doctrine_mongodb.odm.container_repository_factory"
+                                },
+                                "persistent_collection_factory": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": null
+                                },
+                                "auto_mapping": {
+                                    "$ref": "#/$defs/types/boolean",
+                                    "default": false
+                                },
+                                "filters": {
+                                    "$ref": "#/$defs/types/object_null_or_true",
+                                    "additionalProperties": {
+                                        "$ref": "#/$defs/types/variable"
+                                    }
+                                },
+                                "metadata_cache_driver": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/$defs/types/object_null_or_true",
+                                            "properties": {
+                                                "type": {
+                                                    "$ref": "#/$defs/types/scalar",
+                                                    "default": "array"
+                                                },
+                                                "class": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "host": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "port": {
+                                                    "$ref": "#/$defs/types/integer"
+                                                },
+                                                "instance_class": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "id": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "namespace": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                }
+                                            },
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": [
+                                                "string"
+                                            ]
+                                        }
+                                    ],
+                                    "default": {
+                                        "type": "array"
+                                    }
+                                },
+                                "use_transactional_flush": {
+                                    "$ref": "#/$defs/types/boolean",
+                                    "default": false
+                                },
+                                "mappings": {
+                                    "$ref": "#/$defs/types/object_null_or_true",
+                                    "additionalProperties": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/object_null",
+                                                "properties": {
+                                                    "mapping": {
+                                                        "$ref": "#/$defs/types/scalar",
+                                                        "default": true
+                                                    },
+                                                    "type": {
+                                                        "$ref": "#/$defs/types/scalar"
+                                                    },
+                                                    "dir": {
+                                                        "$ref": "#/$defs/types/scalar"
+                                                    },
+                                                    "prefix": {
+                                                        "$ref": "#/$defs/types/scalar"
+                                                    },
+                                                    "alias": {
+                                                        "$ref": "#/$defs/types/scalar"
+                                                    },
+                                                    "is_bundle": {
+                                                        "$ref": "#/$defs/types/boolean"
+                                                    }
+                                                },
+                                                "additionalProperties": false
+                                            },
+                                            {
+                                                "type": [
+                                                    "string",
+                                                    "boolean"
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "patternProperties": {
+                                "^filter$": {
+                                    "$ref": "#/$defs/types/variable"
+                                },
+                                "^mapping$": {
+                                    "$ref": "#/$defs/types/variable"
+                                }
+                            },
+                            "additionalProperties": false
+                        },
+                        "minProperties": 1,
+                        "minItems": 1
+                    },
+                    "connections": {
+                        "$ref": "#/$defs/types/object_null",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/object_null_or_true",
+                            "properties": {
+                                "server": {
+                                    "$ref": "#/$defs/types/scalar"
+                                },
+                                "options": {
+                                    "$ref": "#/$defs/types/object_null_or_true",
+                                    "properties": {
+                                        "authMechanism": {
+                                            "anyOf": [
+                                                {
+                                                    "enum": [
+                                                        "SCRAM-SHA-1",
+                                                        "SCRAM-SHA-256",
+                                                        "MONGODB-CR",
+                                                        "MONGODB-X509",
+                                                        "PLAIN",
+                                                        "GSSAPI"
+                                                    ]
+                                                },
+                                                {
+                                                    "$ref": "#/$defs/types/param"
+                                                }
+                                            ]
+                                        },
+                                        "connectTimeoutMS": {
+                                            "$ref": "#/$defs/types/integer"
+                                        },
+                                        "db": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "authSource": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "journal": {
+                                            "$ref": "#/$defs/types/boolean"
+                                        },
+                                        "password": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "readPreference": {
+                                            "anyOf": [
+                                                {
+                                                    "enum": [
+                                                        "primary",
+                                                        "primaryPreferred",
+                                                        "secondary",
+                                                        "secondaryPreferred",
+                                                        "nearest"
+                                                    ]
+                                                },
+                                                {
+                                                    "$ref": "#/$defs/types/param"
+                                                }
+                                            ]
+                                        },
+                                        "readPreferenceTags": {
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/$defs/types/array_null_or_true",
+                                                    "items": {
+                                                        "$ref": "#/$defs/types/variable"
+                                                    }
+                                                },
+                                                {
+                                                    "$ref": "#/$defs/types/object_null_or_true",
+                                                    "additionalProperties": {
+                                                        "$ref": "#/$defs/types/variable"
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        "replicaSet": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "socketTimeoutMS": {
+                                            "$ref": "#/$defs/types/integer"
+                                        },
+                                        "ssl": {
+                                            "$ref": "#/$defs/types/boolean"
+                                        },
+                                        "tls": {
+                                            "$ref": "#/$defs/types/boolean"
+                                        },
+                                        "tlsAllowInvalidCertificates": {
+                                            "$ref": "#/$defs/types/boolean"
+                                        },
+                                        "tlsAllowInvalidHostnames": {
+                                            "$ref": "#/$defs/types/boolean"
+                                        },
+                                        "tlsCAFile": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "tlsCertificateKeyFile": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "tlsCertificateKeyFilePassword": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "tlsDisableCertificateRevocationCheck": {
+                                            "$ref": "#/$defs/types/boolean"
+                                        },
+                                        "tlsDisableOCSPEndpointCheck": {
+                                            "$ref": "#/$defs/types/boolean"
+                                        },
+                                        "tlsInsecure": {
+                                            "$ref": "#/$defs/types/boolean"
+                                        },
+                                        "username": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "retryReads": {
+                                            "$ref": "#/$defs/types/boolean"
+                                        },
+                                        "retryWrites": {
+                                            "$ref": "#/$defs/types/boolean"
+                                        },
+                                        "w": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "wTimeoutMS": {
+                                            "$ref": "#/$defs/types/integer"
+                                        }
+                                    },
+                                    "additionalProperties": false
+                                },
+                                "driver_options": {
+                                    "$ref": "#/$defs/types/object_null_or_true",
+                                    "properties": {
+                                        "context": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": null,
+                                            "deprecated": true,
+                                            "description": "Deprecated since doctrine/mongodb-odm-bundle 5.4: The \"context\" driver option is deprecated and will be removed in 3.0. This option is ignored by the MongoDB driver version 2."
+                                        }
+                                    },
+                                    "additionalProperties": false
+                                },
+                                "autoEncryption": {
+                                    "$ref": "#/$defs/types/object_null_or_true",
+                                    "properties": {
+                                        "bypassAutoEncryption": {
+                                            "$ref": "#/$defs/types/boolean"
+                                        },
+                                        "keyVaultClient": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "keyVaultNamespace": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "masterKey": {
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/$defs/types/array_null_or_true",
+                                                    "items": {
+                                                        "$ref": "#/$defs/types/variable"
+                                                    }
+                                                },
+                                                {
+                                                    "$ref": "#/$defs/types/object_null_or_true",
+                                                    "additionalProperties": {
+                                                        "$ref": "#/$defs/types/variable"
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        "kmsProvider": {
+                                            "$ref": "#/$defs/types/object_null_or_true",
+                                            "properties": {
+                                                "type": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "accessKeyId": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "secretAccessKey": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "sessionToken": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "tenantId": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "clientId": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "clientSecret": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "keyVaultEndpoint": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "identityPlatformEndpoint": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "keyName": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "keyVersion": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "email": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "privateKey": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "endpoint": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "projectId": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "location": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "keyRing": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "key": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                }
+                                            },
+                                            "additionalProperties": false
+                                        },
+                                        "schemaMap": {
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/$defs/types/array_null_or_true",
+                                                    "items": {
+                                                        "$ref": "#/$defs/types/variable"
+                                                    }
+                                                },
+                                                {
+                                                    "$ref": "#/$defs/types/object_null_or_true",
+                                                    "additionalProperties": {
+                                                        "$ref": "#/$defs/types/variable"
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        "encryptedFieldsMap": {
+                                            "$ref": "#/$defs/types/variable"
+                                        },
+                                        "extraOptions": {
+                                            "$ref": "#/$defs/types/object_null_or_true",
+                                            "properties": {
+                                                "mongocryptdURI": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "mongocryptdBypassSpawn": {
+                                                    "$ref": "#/$defs/types/boolean"
+                                                },
+                                                "mongocryptdSpawnPath": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "mongocryptdSpawnArgs": {
+                                                    "anyOf": [
+                                                        {
+                                                            "$ref": "#/$defs/types/array_null_or_true",
+                                                            "items": {
+                                                                "$ref": "#/$defs/types/scalar"
+                                                            }
+                                                        },
+                                                        {
+                                                            "$ref": "#/$defs/types/object_null_or_true",
+                                                            "additionalProperties": {
+                                                                "$ref": "#/$defs/types/scalar"
+                                                            }
+                                                        },
+                                                        {
+                                                            "type": [
+                                                                "string"
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                "cryptSharedLibPath": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "cryptSharedLibRequired": {
+                                                    "$ref": "#/$defs/types/boolean"
+                                                }
+                                            },
+                                            "additionalProperties": false
+                                        },
+                                        "bypassQueryAnalysis": {
+                                            "$ref": "#/$defs/types/boolean"
+                                        },
+                                        "tlsOptions": {
+                                            "$ref": "#/$defs/types/object_null_or_true",
+                                            "properties": {
+                                                "tlsCAFile": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "tlsCertificateKeyFile": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "tlsCertificateKeyFilePassword": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "tlsDisableOCSPEndpointCheck": {
+                                                    "$ref": "#/$defs/types/boolean"
+                                                }
+                                            },
+                                            "additionalProperties": false
+                                        }
+                                    },
+                                    "additionalProperties": false
+                                }
+                            },
+                            "additionalProperties": false
+                        },
+                        "minProperties": 1,
+                        "minItems": 1
+                    },
+                    "resolve_target_documents": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/scalar"
+                        }
+                    },
+                    "types": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "additionalProperties": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/types/object_null_or_true",
+                                    "properties": {
+                                        "class": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        }
+                                    },
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": [
+                                        "string"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "proxy_namespace": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "MongoDBODMProxies"
+                    },
+                    "proxy_dir": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "%kernel.cache_dir%/doctrine/odm/mongodb/Proxies"
+                    },
+                    "enable_native_lazy_objects": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": true,
+                        "description": "Deprecated since doctrine/mongodb-odm-bundle 5.4: The \"enable_native_lazy_objects\" option is deprecated and will be removed in 6.0. Native Lazy Objects are enable by default when using PHP 8.4+ and doctrine/mongodb-odm 2.14+.\n\nRequires PHP 8.4+ and doctrine/mongodb-odm 2.14+",
+                        "deprecated": true
+                    },
+                    "enable_lazy_ghost_objects": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": true,
+                        "description": "Deprecated since doctrine/mongodb-odm-bundle 5.4: The \"enable_lazy_ghost_objects\" option is deprecated and will be removed in 6.0. Symfony Lazy Ghost Objects are enabled by default with doctrine/mongodb-odm 2.10+.\n\nRequires doctrine/mongodb-odm 2.10+",
+                        "deprecated": true
+                    },
+                    "auto_generate_proxy_classes": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": 3
+                    },
+                    "hydrator_namespace": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "Hydrators"
+                    },
+                    "hydrator_dir": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "%kernel.cache_dir%/doctrine/odm/mongodb/Hydrators"
+                    },
+                    "auto_generate_hydrator_classes": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": 0
+                    },
+                    "persistent_collection_namespace": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "PersistentCollections"
+                    },
+                    "persistent_collection_dir": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "%kernel.cache_dir%/doctrine/odm/mongodb/PersistentCollections"
+                    },
+                    "auto_generate_persistent_collection_classes": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": 0
+                    },
+                    "default_document_manager": {
+                        "$ref": "#/$defs/types/scalar"
+                    },
+                    "default_connection": {
+                        "$ref": "#/$defs/types/scalar"
+                    },
+                    "default_database": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "default"
+                    },
+                    "default_commit_options": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "properties": {
+                            "j": {
+                                "$ref": "#/$defs/types/boolean"
+                            },
+                            "timeout": {
+                                "$ref": "#/$defs/types/integer"
+                            },
+                            "w": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "wtimeout": {
+                                "$ref": "#/$defs/types/integer"
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    "controller_resolver": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true
+                                    },
+                                    "auto_mapping": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true,
+                                        "description": "Set to false to disable using route placeholders as lookup criteria when the object id doesn't match the argument name"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": true,
+                            "auto_mapping": true
+                        }
+                    }
+                },
+                "patternProperties": {
+                    "^document_manager$": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "^connection$": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "^resolve_target_document$": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "^type$": {
+                        "$ref": "#/$defs/types/variable"
+                    }
+                },
+                "additionalProperties": false
+            },
             "framework": {
                 "$ref": "#/$defs/types/object_null_or_true",
                 "properties": {
@@ -7662,6 +8297,24 @@
                                 },
                                 "oidc": {
                                     "$ref": "#/$defs/types/variable"
+                                },
+                                "mongodb": {
+                                    "$ref": "#/$defs/types/object_null_or_true",
+                                    "properties": {
+                                        "class": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "description": "The full entity class name of your user class."
+                                        },
+                                        "property": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": null
+                                        },
+                                        "manager_name": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": null
+                                        }
+                                    },
+                                    "additionalProperties": false
                                 }
                             },
                             "additionalProperties": false
@@ -12479,6 +13132,9 @@
         "doctrine_migrations": {
             "$ref": "#/$defs/nodes/doctrine_migrations"
         },
+        "doctrine_mongodb": {
+            "$ref": "#/$defs/nodes/doctrine_mongodb"
+        },
         "framework": {
             "$ref": "#/$defs/nodes/framework"
         },
@@ -12556,6 +13212,9 @@
                 },
                 "doctrine_migrations": {
                     "$ref": "#/$defs/nodes/doctrine_migrations"
+                },
+                "doctrine_mongodb": {
+                    "$ref": "#/$defs/nodes/doctrine_mongodb"
                 },
                 "framework": {
                     "$ref": "#/$defs/nodes/framework"
@@ -12644,6 +13303,9 @@
                 "doctrine_migrations": {
                     "$ref": "#/$defs/nodes/doctrine_migrations"
                 },
+                "doctrine_mongodb": {
+                    "$ref": "#/$defs/nodes/doctrine_mongodb"
+                },
                 "framework": {
                     "$ref": "#/$defs/nodes/framework"
                 },
@@ -12729,6 +13391,9 @@
                 },
                 "doctrine_migrations": {
                     "$ref": "#/$defs/nodes/doctrine_migrations"
+                },
+                "doctrine_mongodb": {
+                    "$ref": "#/$defs/nodes/doctrine_mongodb"
                 },
                 "framework": {
                     "$ref": "#/$defs/nodes/framework"
