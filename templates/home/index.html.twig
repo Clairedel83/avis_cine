@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Avis'Cine{% endblock %}
+
+{% block main %}
+    <section class="sorties">
+        <h2>Sorties de 2026</h2>
+
+        <div class="carroussel" id="carroussel_affiches">
+            <img src="{{ asset('images/affiches/l-odyssee.webp') }}" alt="Affiche du film L'Odyssée">
+            <img src="{{ asset('images/affiches/michael.webp') }}" alt="Affiche du film Michael">
+            <img src="{{ asset('images/affiches/spider-man-brand-new-day.webp') }}" alt="Affiche du film Spiderman Brand New Day">
+            <img src="{{ asset('images/affiches/le-diable-s-habille-en-prada-2.webp') }}" alt="Affiche du film Le diable s'habille en prada 2">
+            <img src="{{ asset('images/affiches/toy-story-5.webp') }}" alt="Affiche du film Toy Story 5">
+            <img src="{{ asset('images/affiches/disclosure-day.webp') }}" alt="Affiche du film Disclosure Day">
+        </div>
+
+        <div class="navigation">
+            <button type="button" id="affiche_precedent" aria-label="Afficher les films précédents" aria-controls="carroussel_affiches">
+                <span aria-hidden="true"><</span>
+            </button>
+
+            <a href="">Toutes les sorties</a>
+
+            <button type="button" id="affiche_suivant" aria-label="Afficher les films suivants" aria-controls="carroussel_affiches">
+                <span aria-hidden="true">></span>
+            </button>
+        </div>
+    </section>
+
+    <section class="prochainement">
+        <h2>Prochainement</h2>
+
+        <div class="prochainement_affiche">
+            <img src="{{ asset('images/affiches/dune-troisieme-partie.webp') }}" alt="Affiche du film Dune : 3e partie">
+        </div>
+    </section>
+
+
+{% endblock %}
