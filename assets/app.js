@@ -1,10 +1,20 @@
 import './stimulus_bootstrap.js';
-/*
- * Welcome to your app's main JavaScript file!
- *
- * This file will be included onto the page via the importmap() Twig function,
- * which should already be in your base.html.twig.
- */
 import './styles/app.css';
 
-console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');
+document.addEventListener('click', (event) => {
+    const bouton = event.target.closest('#affiche_precedent, #affiche_suivant');
+    if (!bouton) return;
+
+    const carroussel = document.getElementById(bouton.getAttribute('aria-controls'));
+    const affiche = carroussel?.querySelector('img');
+    if (!affiche) return;
+
+    const largeurAffiche = affiche.getBoundingClientRect().width;
+    const ecart = parseFloat(getComputedStyle(carroussel).columnGap);
+    const sens = bouton.id === 'affiche_suivant' ? 1 : -1;
+
+    carroussel.scrollBy({
+        left: sens * (largeurAffiche + ecart),
+        behavior: 'smooth',
+    });
+});
