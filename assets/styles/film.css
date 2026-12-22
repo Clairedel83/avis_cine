@@ -38,6 +38,17 @@
     text-align: justify;
 }
 
+.avis{
+    display: flex;
+    flex-direction: column;
+    gap:2vh;
+}
+
+.avis a{
+    text-decoration: none;
+    align-self: center;
+}
+
 @media (min-width: 1024px){
     .fiche_film{
         margin: 6vh 20vw;

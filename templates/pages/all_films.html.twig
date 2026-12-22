@@ -3,14 +3,20 @@
 {% block title %}Avis'Cine{% endblock %}
 
 {% block main %}
+    <div class="ariane">
+        <p><a href="{{ path('app_home') }}">Accueil</a> / <a href="{{ path('app_all_films') }}">Toutes les sorties</a></p>
+    </div>
+
     <section class="all_films">
         <h2>Toutes les sorties 2026</h2>
 
         <div class="grid">
             {% for film in films %}
-                <a href="{{ path('app_film', {slug : film.slug}) }}">
-                    <img src="/uploads/{{ film.affiche }}" alt="{{ film.titre }}">
-                </a>
+                {% if film.prochainement == false %}
+                    <a href="{{ path('app_film', {slug : film.slug}) }}">
+                        <img src="/uploads/{{ film.affiche }}" alt="{{ film.titre }}">
+                    </a> 
+                {% endif %}
             {% endfor %}
         </div>
     </section>

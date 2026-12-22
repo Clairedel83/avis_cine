@@ -34,7 +34,7 @@ final class HomeController extends AbstractController
     #[Route('/{slug}', name: 'app_film')]
     public function film(string $slug, FilmRepository $filmRepository): Response
     {
-        // récupère tous les films de la BDD
+        // récupère le film dans la BDD
         $film = $filmRepository->findOneBy([
             'slug' => $slug
         ]);
@@ -45,6 +45,27 @@ final class HomeController extends AbstractController
 
         return $this->render('pages/film.html.twig', [
             'film' => $film,
+        ]);
+    }
+
+    #[Route('/{slug}/deposer-un-avis', name: 'app_film_avis')]
+    public function avis(string $slug, FilmRepository $filmRepository): Response
+    {
+        // récupère le film dans la BDD
+        $film_selectionne = $filmRepository->findOneBy([
+            'slug' => $slug
+        ]);
+
+        // récupère tous les films de la BDD
+        $films = $filmRepository->findAll();
+
+        if (!$film_selectionne) {
+            return $this->redirectToRoute('app_home');
+        };
+
+        return $this->render('avis/form.html.twig', [
+            'films' => $films,
+            'film_selectionne' => $film_selectionne,
         ]);
     }
 }
