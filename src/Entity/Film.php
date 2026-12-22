@@ -35,6 +35,9 @@ class Film
     #[ORM\Column(length: 255)]
     private ?string $slug = null;
 
+    #[ORM\Column]
+    private ?bool $prochainement = false;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -120,6 +123,18 @@ class Film
     public function setSlug(string $slug): static
     {
         $this->slug = $slug;
+
+        return $this;
+    }
+
+    public function isProchainement(): ?bool
+    {
+        return $this->prochainement;
+    }
+
+    public function setProchainement(bool $prochainement): static
+    {
+        $this->prochainement = $prochainement;
 
         return $this;
     }

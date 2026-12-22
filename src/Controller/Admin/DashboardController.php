@@ -24,8 +24,7 @@ class DashboardController extends AbstractDashboardController
 
     public function configureMenuItems(): iterable
     {
-        yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
+        // yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
         yield MenuItem::linkTo(FilmCrudController::class, 'Films', 'fas fa-list');
-        yield MenuItem::linkTo(ProchainementCrudController::class, 'Prochainement...', 'fas fa-list');
     }
 }
