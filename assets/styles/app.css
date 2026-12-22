@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 @import url(accueil.css);
+@import url(all_films.css);
+@import url(film.css);
 
 *{
     margin:0;
@@ -26,6 +28,11 @@ header{
     align-items: center;
     justify-content: space-between;
     padding: 2vh 2vw;
+}
+
+header a, .ariane a{
+    text-decoration: none;
+    color: black;
 }
 
 .logo{
@@ -110,22 +117,48 @@ h2{
 h2::before{
     content:"";
     display: block;
-    width: 20vw;
     height: 0.2em;
+    width: 20vw;
     background-color: #FECC00;
     border-radius: 999px;
     margin: 0 auto 0.35em;
 }
 
+h2, h3{
+    text-transform: uppercase;
+}
+
+h3{
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-bottom: 3vh;
+}
+
+h3::before{
+    content: "";
+    flex: 0 0 0.25em;
+    height: 1em;
+    background-color: #FECC00;
+    border-radius: 999px;
+}
+
+
 h4{
     font-size:1.2rem;
 }
 
+/* -------------- LAYOUT--------------- */
+
+.ariane{
+    margin: 2vh 4vw;
+}
+
 /* RESPONSIVE */
 @media (width >= 1024px){
-    section{
+    /* section{
         margin: 8vh 4vw 30vh;
-    }
+    } */
 
     header{
         padding: 3vh 3vw;
@@ -133,5 +166,17 @@ h4{
 
     h2::before{
         width: 10vw;
+    }
+
+    footer{
+        gap:4vh;
+    }
+    
+    .logo_footer{
+        gap:1vw;
+    }
+
+    .social_icons{
+        gap: 1vw;
     }
 }

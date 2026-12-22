@@ -1,0 +1,57 @@
+.fiche_film{
+    margin: 6vh 8vw;
+    display: flex;
+    flex-direction: column;
+}
+
+.presentation {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(4vw, 6vw, 10vw);
+}
+
+.presentation > img {
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    border-radius: 10px;
+}
+
+.presentation_content {
+    flex: 2 1 0;
+    min-width: 0;
+}
+
+.presentation_content p{
+    line-height: 1.5;
+}
+
+.presentation_content span{
+    font-weight: 700;
+}
+
+.presentation, .synopsis, .avis{
+    margin: 6vh 0;
+}
+
+.synopsis p{
+    text-align: justify;
+}
+
+@media (min-width: 1024px){
+    .fiche_film{
+        margin: 6vh 20vw;
+    }
+
+    .presentation{
+        margin-top: 12vh;
+    }
+
+    .presentation_content, .synopsis, .avis{
+        margin-bottom: 5vh;
+    }
+
+    .presentation_content p{
+        padding-bottom: 2vh;
+    }
+}
