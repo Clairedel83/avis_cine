@@ -1,0 +1,30 @@
+/* grille sur 3 colonnes sur mobile */
+.grid{
+    --ecart: clamp(8px, 2vw, 24px);
+    --largeur-carroussel: calc(100% - 8vw);
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ecart);
+    width: var(--largeur-carroussel);
+    margin: 4vh auto;
+}
+
+.grid img{
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+@media (min-width: 1024px) {
+    .all_films{
+        margin: 8vh 4vw;
+    }
+    
+    /* grille de 5 colonnes sur ordi */
+    .all_films .grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}

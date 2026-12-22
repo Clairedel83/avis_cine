@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Avis'Cine{% endblock %}
+
+{% block main %}
+    <div class="ariane">
+        <p><a href="{{ path('app_home') }}">Accueil</a> / <a href="{{ path('app_all_films') }}">Toutes les sorties</a>
+         / {{ film.titre }}</p>
+    </div>
+
+    <section class="fiche_film">
+        <h2>{{ film.titre }}</h2>
+
+        <div class="presentation">
+            <img src="/uploads/{{ film.affiche }}" alt="{{ film.titre }}" alt="">
+
+            <div class="presentation_content">
+                    <p>Sorti le : <span>{{ film.dateSortie|date('d m Y') }}</span></p>
+                    <p>Par : <span> {{ film.realisation }}</span></p>
+                    <p>Avec : <span class="tab"> {{ film.acteurs }}</span></p>
+            </div>
+        </div>
+
+        <div class="synopsis">
+            <h3>SYNOPSIS</h3>
+            <p>{{ film.synopsis }}</p>
+        </div>
+
+        <div class="avis">
+            <h3>AVIS</h3>
+        </div>
+
+    </section>
+{% endblock %}
