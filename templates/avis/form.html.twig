@@ -5,19 +5,24 @@
 {% block main %}
     <div class="ariane">
         <p><a href="{{ path('app_home') }}">Accueil</a> / <a href="{{ path('app_all_films') }}">Toutes les sorties</a>
-         / <a href="{{ path('app_film', {slug : film_selectionne.slug}) }}">{{ film_selectionne.titre }}</a> / Déposer un avis</p>
+            / <a href="{{ path('app_film', {slug: film_selectionne.slug}) }}">{{ film_selectionne.titre }}</a> / Déposer un avis</p>
     </div>
 
     <section class="avis_form">
         <h2>Déposer un avis</h2>
 
-        <form method="POST" action="{{ path('app_film_avis_form', {slug : film_selectionne.slug}) }}">
+        {# Affiche l'erreur en cas d'échec de l'enregistrement dans mongoDB #}
+        {% if erreurs.general is defined %}
+            <p class="erreur-champ" role="alert">{{ erreurs.general }}</p>
+        {% endif %}
+
+        <form method="POST" action="{{ path('app_film_avis_form', {slug: film_selectionne.slug}) }}">
             {# sécurisation avec jeton CSRF #}
             <input type="hidden" name="token" value="{{ csrf_token('envoyer_avis') }}">
 
             <div class="select_film">
                 <label for="film">Sélectionner le film :</label>
-                <select name="film" id="film">
+                <select name="film" id="film" required>
                     <option value="{{ film_selectionne.id }}">
                         {{ film_selectionne.titre }}
                     </option>
@@ -25,18 +30,35 @@
             </div>
 
             <div class="note">
-                <label for="note">Donner une note :</label>
+                <label id="titre-note">Donner une note :</label>
                 <div class="etoiles" role="group" aria-labelledby="titre-note">
                     {% for note in 1..5 %}
-                        <input type="radio" name="note" id="note-{{ note }}" value="{{ note }}" {% if loop.first %} required {% endif %}>
+                        <input
+                            type="radio"
+                            name="note"
+                            id="note-{{ note }}"
+                            value="{{ note }}"
+                            {% if loop.first %}required{% endif %}
+                            {% if note_saisie|default(null) is same as(note) %}checked{% endif %}
+                        >
                         <label for="note-{{ note }}" aria-label="{{ note }} sur 5"></label>
                     {% endfor %}
                 </div>
+                
+                {# Affiche les erreurs de cette partie du formulaire #}
+                {% if erreurs.note is defined %}
+                    <p class="erreur-champ">{{ erreurs.note }}</p>
+                {% endif %}
             </div>
 
             <div class="commentaire">
                 <label for="commentaire">Préciser votre avis :</label>
-                <textarea name="commentaire" id="commentaire"></textarea>
+                <textarea name="commentaire" id="commentaire" minlength="50" required>{{ commentaire|default('') }}</textarea>
+
+                {# Affiche les erreurs de cette partie du formulaire #}
+                {% if erreurs.commentaire is defined %}
+                    <p class="erreur-champ">{{ erreurs.commentaire }}</p>
+                {% endif %}
             </div>
 
             <button type="submit" class="btn_jaune">Envoyer</button>
