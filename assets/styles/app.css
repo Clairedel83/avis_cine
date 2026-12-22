@@ -157,6 +157,13 @@ h4{
     background-color: #FECC00;
     border-radius: 20px;
     color:black;
+    cursor: pointer;
+    transition: ease 0.3s;
+}
+
+.btn_jaune:hover{
+    background-color: black;
+    color:#FECC00;
 }
 
 
@@ -164,6 +171,26 @@ h4{
 
 .ariane{
     margin: 2vh 4vw;
+}
+
+/* Flash alert */
+.alert{
+    font-family: "Montserrat", sans-serif;
+    font-weight: 350;
+    letter-spacing: 0.3px;
+    font-size:14px;
+    line-height:1.75;
+    padding: 1vh 1vw;
+}
+
+.alert-success{
+    color:green;
+    background-color: rgba(72, 158, 72, 0.342);
+}
+
+.alert-warning{
+    color:red;
+    background-color: rgba(248, 74, 74, 0.61);
 }
 
 /* RESPONSIVE */
