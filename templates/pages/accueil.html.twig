@@ -34,7 +34,12 @@
         <h2>Prochainement</h2>
 
         <div class="prochainement_affiche">
-            <img src="{{ asset('images/affiches/dune-troisieme-partie.webp') }}" alt="Affiche du film Dune : 3e partie">
+            {% for film in films %}
+                {% if film.prochainement == true %}
+                   <img src="/uploads/{{ film.affiche }}" alt="{{ film.titre }}"> 
+                {% endif %}
+            {% endfor %}
+            
         </div>
     </section>
 

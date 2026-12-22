@@ -5,6 +5,7 @@ namespace App\Controller\Admin;
 use App\Entity\Film;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ImageField;
@@ -40,6 +41,7 @@ class FilmCrudController extends AbstractCrudController
 
         return [
             TextField::new('titre')->setLabel('Titre'),
+            BooleanField::new('prochainement')->setLabel('Prochainement')->setHelp('A cocher avant sortie en salle uniquement'),
             SlugField::new('slug')->setTargetFieldName('titre')->setLabel('URL')->setHelp('URL générée automatiquement')->hideOnIndex(),
             DateField::new('date_sortie')->setLabel('Date de sortie'),
             TextField::new('realisation')->setLabel('Réalisation'),
