@@ -1,8 +1,6 @@
-.sorties, .prochainement{
+.sorties{
     margin: 6vh 4vw;
 }
-
-
 
 /* CARROUSSEL */
 .carroussel{
@@ -45,6 +43,8 @@
     border:1px solid black;
     border-radius: 20px;
     text-decoration: none;
+    color: black;
+    transition: 0.3s;
 }
 
 .navigation button {
@@ -63,7 +63,11 @@
     cursor: pointer;
 }
 
-.navigation button:hover {
+.navigation a:hover{
+    background-color: black;
+}
+
+.navigation button:hover, .navigation a:hover {
     color:#FECC00;
 }
 
@@ -73,6 +77,10 @@
 }
 
 /* ----------------SECTION PROCHAINEMENT--------------- */
+.prochainement{
+    margin: 4vh 4vw 10vh;
+}
+
 .prochainement h2{
     margin-bottom: 4vh;
 }

@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Avis'Cine{% endblock %}
+
+{% block main %}
+    <section class="all_films">
+        <h2>Toutes les sorties 2026</h2>
+
+        <div class="grid">
+            {% for film in films %}
+                <a href="{{ path('app_film', {slug : film.slug}) }}">
+                    <img src="/uploads/{{ film.affiche }}" alt="{{ film.titre }}">
+                </a>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}
