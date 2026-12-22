@@ -1,0 +1,96 @@
+.avis_form{
+    margin: 6vh 8vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avis_form form{
+    margin: 6vh 4vw;
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+}
+
+.select_film, .note, .commentaire{
+    margin-bottom: 4vh;
+    display: flex;
+    flex-direction: column;
+    gap:2vh;
+}
+
+.select_film select{
+    height: 2rem;
+}
+
+.etoiles img{
+    height: 1rem;
+}
+
+.etoiles label {
+    display: inline-block;
+    color: #cbcbcb;
+    cursor: pointer;
+}
+
+.etoiles label::before {
+    content: "";
+    display: block;
+    width: 1.4rem;
+    height: 1.4rem;
+    background-color: currentColor;
+    mask: url("/images/star-grey.svg") center / contain no-repeat;
+}
+
+.etoiles input:focus-visible + label {
+    outline: 2px solid #252424;
+    outline-offset: 3px;
+}
+
+.etoiles input:focus-visible + label, .etoiles input:checked + label, .etoiles label:has(~ input:checked) {
+    color: #FECC00;
+}
+
+.etoiles input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+} 
+
+.commentaire textarea{
+    height: 15vh;
+    width: 100%;
+    box-sizing: border-box;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
+    overflow-y: auto;
+    resize:none;
+    padding: 10px;
+}
+
+.commentaire textarea, .select_film select{
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.avis_form form button{
+    border: none;
+    align-self: center;
+    margin-top: 2vh;
+}
+
+@media (min-width: 1024px){
+    .avis_form form{
+        width: 50%;
+    }
+
+    .commentaire textarea{
+        height: 25vh;
+    }
+}
