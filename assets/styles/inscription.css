@@ -1,0 +1,64 @@
+.inscription, .connexion{
+    margin: 6vh 8vw;
+    align-items: center;
+    gap:4vh;
+}
+
+.inscription, .connexion, #registration-form, .data, #login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.data{
+    margin-bottom:2vh;
+    gap:1vh
+}
+
+#registration-form, #login-form{
+    width: 70%;
+}
+
+#login-form button, #registration_form_submit{
+    border:none;
+    margin-top: 4vh;
+    align-self: center;
+}
+
+.input, input{
+    height: 1.5rem;
+}
+
+.alert_inscription{
+    font-size: 0.60rem;
+    line-height: 1;
+    color:red;
+    font-weight: 500;
+    text-align: justify;
+}
+
+.form-lien{
+    font-size:0.85rem;
+    margin-top: 2vh;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.form-lien a{
+    color:black;
+}
+
+/* RESPONSIVE */
+@media (width >= 1024px){
+    #registration-form, #login-form{
+        width: 40%;
+    }
+
+    .data{
+        margin-bottom: 4vh;
+    }
+    
+    .connexion{
+        margin: 8vh 8vw;
+        gap:8vh;
+    }
+}
