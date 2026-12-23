@@ -36,11 +36,11 @@ final class AvisController extends AbstractController
         // vérifie que la note reçue est saisie
         // vérifie que la note reçue est comprise entre 1 et 5
         // vérifie que la note reçue est un entier
-        if ($noteRecue === ''){
-            $erreurs['note'] = 'Merci de sélectionner une note.'; 
-        } elseif(!in_array($noteRecue, ['1', '2', '3', '4', '5'], true)){
-           $erreurs['note'] = 'La note doit être comprise entre 1 et 5.'; 
-        } else{
+        if ($noteRecue === '') {
+            $erreurs['note'] = 'Merci de sélectionner une note.';
+        } elseif (!in_array($noteRecue, ['1', '2', '3', '4', '5'], true)) {
+            $erreurs['note'] = 'La note doit être comprise entre 1 et 5.';
+        } else {
             $note = (int) $noteRecue;
         }
 
@@ -48,7 +48,7 @@ final class AvisController extends AbstractController
         // vérifie que le commentaire fait au moins 50 caractères
         if ($commentaire === '') {
             $erreurs['commentaire'] = 'Merci de renseigner un commentaire.';
-        } elseif(mb_strlen($commentaire) < 50){
+        } elseif (mb_strlen($commentaire) < 50) {
             $erreurs['commentaire'] = 'Votre commentaire doit faire au moins 50 caractères.';
         }
 
@@ -63,9 +63,9 @@ final class AvisController extends AbstractController
         }
 
         // enregistre l'avis comme document dans mongoDB
-        try{
+        try {
             $avisService->enregistrerAvis($film, $note, $commentaire);
-        } catch (MongoDBRuntimeException $exception){
+        } catch (MongoDBRuntimeException $exception) {
             return $this->render('avis/form.html.twig', [
                 'film_selectionne' => $film,
                 'note_saisie' => $note,

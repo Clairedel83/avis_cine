@@ -35,9 +35,55 @@
                     <h1>AVIS'CINE</h1>
                 </div>                
             </a>
+
             <div class="buttons">
-                <img src="{{ asset('images/search.svg') }}" alt="">
-                <img src="{{ asset('images/connexion.svg') }}" alt="">
+                <div class="search">
+                    <img src="{{ asset('images/search.svg') }}" alt="Icône de recherche" aria-label="Rechercher un film">
+                </div>
+
+                <div class="menu">
+                    <button type="button" aria-label="Menu du compte">
+                        <img src="{{ asset('images/connexion_black.svg') }}" alt="Icône de connexion">
+                    </button>
+                    
+                    <ul class="sous-menu">
+                        {% if is_granted('ROLE_USER') %}
+                            <li><a href="{{ path('_logout_main') }}">Se déconnecter</a></li>
+                        {% else %}
+                            <li><a href="{{ path('app_login') }}">Se connecter</a></li>
+                            <li><a href="{{ path('app_register') }}">S'inscrire</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="buttons-desktop">
+                <div class="boutons-compte">
+                    <button type="button" id="btn-recherche">
+                        <img src="{{ asset('images/search.svg') }}" alt="Icône de recherche" aria-label="Rechercher un film">
+                        <p>Rechercher</p>
+                    </button>
+
+                    <div class="menu-desktop">
+                        <button type="button" id="btn-menu" aria-label="Menu du compte">
+                        {% if not app.user %}
+                            <img src="{{ asset('images/connexion_white.svg') }}" alt="Icône de connexion">
+                            <p>Connexion</p>
+                        {% else %}
+                            <img src="{{ asset('images/connexion_white.svg') }}" alt="Icône de connexion">
+                        {% endif %}
+                        </button>
+                        
+                        <ul class="sous-menu">
+                            {% if not app.user %}
+                                <li><a href="{{ path('app_login') }}">Se connecter</a></li>
+                                <li><a href="{{ path('app_register') }}">S'inscrire</a></li>                        
+                            {% else %}
+                                <li><a href="{{ path('_logout_main') }}">Se déconnecter</a></li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
             </div>
         </header>
 
