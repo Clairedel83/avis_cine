@@ -31,7 +31,7 @@ final class HomeController extends AbstractController
         ]);
     }
 
-    #[Route('/{slug}', name: 'app_film')]
+    #[Route('/{slug}', name: 'app_film', priority: -1)]
     public function film(string $slug, FilmRepository $filmRepository): Response
     {
         // récupère le film dans la BDD

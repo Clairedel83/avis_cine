@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Avis'Cine{% endblock %}
+
+{% block main %}
+    <section class="inscription">
+        <h2>Inscription</h2>
+
+        {{ form_errors(registrationForm) }}
+
+        {{ form_start(registrationForm, {
+            'attr': { 'id': 'registration-form'}
+        }) }}
+            <div class="data">
+                {{ form_label(registrationForm.nom) }}
+                {{ form_widget(registrationForm.nom, {
+                    'attr': {'class': 'input'}
+                }) }}
+                {{ form_errors(registrationForm.nom, {
+                    'attr': {'class': 'form_error'}
+                }) }}
+            </div>
+
+            <div class="data">
+                {{ form_label(registrationForm.prenom) }}
+                {{ form_widget(registrationForm.prenom, {
+                    'attr': {'class': 'input'}
+                }) }}
+                {{ form_errors(registrationForm.prenom, {
+                    'attr': {'class': 'form_error'}
+                }) }}
+            </div>
+
+            <div class="data">
+                {{ form_label(registrationForm.email) }}
+                {{ form_widget(registrationForm.email, {
+                    'attr': {'class': 'input'}
+                }) }}
+                {{ form_errors(registrationForm.email, {
+                    'attr': {'class': 'form_error'}
+                }) }}
+            </div>
+
+            <div class="data">
+                <div class="data">
+                    {{ form_label(registrationForm.plainPassword.first) }}
+                    {{ form_widget(registrationForm.plainPassword.first, {
+                        'attr': {'class': 'input'}
+                    }) }}
+                </div>
+
+                <div class="data">
+                    {{ form_label(registrationForm.plainPassword.second) }}
+                    {{ form_widget(registrationForm.plainPassword.second, {
+                        'attr': {'class': 'input'}
+                    }) }}
+                </div>
+                <p><span class="alert_inscription">Le mot de passe doit contenir au moins 10 caractères, un caractère spécial (+ ! @ # $ % ^ &amp; *), une majuscule, une minuscule et un chiffre.</span></p>
+            </div>
+
+            <div class="mdp_error">
+                {{ form_errors(registrationForm.plainPassword) }}
+                {{ form_errors(registrationForm.plainPassword.first) }}
+                {{ form_errors(registrationForm.plainPassword.second) }}
+            </div>
+
+            {{ form_widget(registrationForm.submit, {
+                'attr' : { 'class' : 'btn_jaune' }
+            }) }}
+            
+            <div class="form-lien">
+                <p>Déjà un compte ? <a href="{{ path('app_login') }}">Se connecter</a></p>
+            </div>
+        {{ form_end(registrationForm) }}
+    </section>
+{% endblock %}

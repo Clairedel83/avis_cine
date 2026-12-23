@@ -3,6 +3,7 @@
 @import url(all_films.css);
 @import url(film.css);
 @import url(avis_form.css);
+@import url(inscription.css);
 
 *{
     margin:0;
@@ -54,6 +55,101 @@ header a, .ariane a{
 .buttons img{
     height: 1.5rem;
 }
+
+.menu, .menu-desktop {
+    position: relative;
+    display: inline-block;
+}
+
+.sous-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 10;
+    margin: 0;
+    padding: 4vh 2vw;
+    list-style: none;
+    background: white;
+    min-width: max-content;
+    border-radius:10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.sous-menu > li + li {
+    margin-top: 1rem;
+}
+
+.sous-menu a{
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color:black;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: ease 0.3s;
+}
+
+.sous-menu a:hover{
+    color:#FECC00;
+}
+
+.menu:hover .sous-menu, .menu:focus-within .sous-menu, .menu-desktop:hover .sous-menu, .menu-desktop:focus-within .sous-menu {
+    display: block;
+}
+
+.menu button {
+    list-style: none;
+    cursor: pointer;
+    border:none;
+    background-color: transparent;
+}
+
+.menu button::-webkit-details-marker {
+    display: none;
+}
+
+.buttons-desktop {
+    display: none;
+}
+
+.boutons-compte {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.boutons-compte button{
+    display: flex;
+    border-radius: 20px;
+    align-items: center;
+}
+
+#btn-recherche{
+    border:transparent;
+    background-color: white;
+}
+
+#btn-menu{
+    background-color: black;
+    border:none;
+    color:white;
+}
+
+#btn-menu img{
+    height: 2rem;
+}
+
+#btn-recherche, #btn-menu{
+    padding: 0.8vh 1.5vw;
+    cursor: pointer;
+    gap:0.5vw;
+}
+
+#btn-recherche p, #btn-menu p{
+    font-family:"Montserrat", sans-serif;
+}
+
 
 /* ---------------------------FOOTER--------------------- */
 footer{
@@ -217,5 +313,15 @@ h4{
 
     .social_icons{
         gap: 1vw;
+    }
+}
+
+@media (min-width: 768px) {
+    .buttons{
+        display: none;
+    }
+
+    .buttons-desktop {
+        display: flex;
     }
 }
