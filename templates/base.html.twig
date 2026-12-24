@@ -11,8 +11,6 @@
         {# Icône blanche lorsque le navigateur utilise le thème sombre. #}
         <link rel="icon" type="image/svg+xml" href="{{ asset('images/clapperboard-white.svg') }}" media="(prefers-color-scheme: dark)">
 
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-
         {% block stylesheets %}{% endblock %}
 
         {% block javascripts %}
@@ -37,9 +35,9 @@
             </a>
 
             <div class="buttons">
-                <div class="search">
-                    <img src="{{ asset('images/search.svg') }}" alt="Icône de recherche" aria-label="Rechercher un film">
-                </div>
+                <button type="button" id="btn-recherche-tel" aria-label="Rechercher un film">
+                    <img src="{{ asset('images/search.svg') }}" alt="Icône de recherche">
+                </button>
 
                 <div class="menu">
                     <button type="button" aria-label="Menu du compte">
@@ -98,6 +96,16 @@
             {% endfor %}
 
             {% block main %}{% endblock %}
+
+            {% block overlay_recherche %}
+            <div class="overlay_recherche">
+                <div class="barre_recherche">
+                    <input type="text" id="inputRecherche" placeholder="Rechercher un film" aria-label="Rechercher un film">
+                </div>
+                <div class="resultats">
+                </div>
+            </div>
+            {% endblock %}
         </main>
         
         <footer>

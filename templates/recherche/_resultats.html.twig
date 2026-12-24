@@ -1,0 +1,16 @@
+{% for film in films %}
+    <a href="{{ path('app_film', {slug : film.slug}) }}" data-turbo="false">
+        <div class="resultats-img">
+            <img src="/uploads/{{ film.affiche }}" alt="{{ film.titre }}">
+        </div>
+        <div class="resultats-content">
+            <p class="resultats-titre">{{ film.titre }}</p>
+            <p>Acteurs : {{ film.acteurs }}</p>
+            <p>Date de sortie : {{ film.dateSortie|date('d/m/Y') }}</p>
+        </div>
+    </a>
+
+{% else %}
+    <p>Aucun film ne correspond à votre recherche.</p>
+
+{% endfor %}
