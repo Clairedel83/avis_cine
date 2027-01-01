@@ -33,6 +33,8 @@ final class AvisController extends AbstractController
         $erreurs = [];
         $note = null;
 
+        $statut = 'en attente';
+
         // vérifie que la note reçue est saisie
         // vérifie que la note reçue est comprise entre 1 et 5
         // vérifie que la note reçue est un entier
@@ -64,12 +66,13 @@ final class AvisController extends AbstractController
 
         // enregistre l'avis comme document dans mongoDB
         try {
-            $avisService->enregistrerAvis($film, $note, $commentaire);
+            $avisService->creerAvis($film, $note, $commentaire, $statut);
         } catch (MongoDBRuntimeException $exception) {
             return $this->render('avis/form.html.twig', [
                 'film_selectionne' => $film,
                 'note_saisie' => $note,
                 'commentaire' => $commentaire,
+                'statut' => $statut,
                 'erreurs' => [
                     'general' => 'Votre avis n’a pas pu être enregistré. Réessayez dans quelques instants.',
                 ],
