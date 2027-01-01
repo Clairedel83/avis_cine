@@ -1,0 +1,58 @@
+{% extends '@!EasyAdmin/layout.html.twig' %}
+
+{% block body_class %}ea-index{% endblock %}
+
+{% block content_title %}Tous les avis{% endblock %}
+
+{% block main %}
+    <div class="datagrid-scroll">
+        <table class="table datagrid">
+            <thead>
+                <tr>
+                    <th class="text-start">
+                        <span>Titre du film</span>
+                    </th>
+                    <th class="text-start">
+                        <span>Statut</span>
+                    </th>
+                    <th class="text-start">
+                        <span>Note</span>
+                    </th>
+                    <th class="text-end">
+                        <span>Modifier</span>
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for avis in allAvis %}
+                    <tr>
+                        <td data-label="Titre du film" class="field-text">
+                            {{ titreFilm[avis.filmId] ?? 'Film introuvable' }}
+                        </td>
+
+                        <td data-label="Statut">
+                            {{ avis.statut ?? 'en attente' }}
+                        </td>
+
+                        <td data-label="Note" class="field-integer">
+                            {{ avis.note }} / 5
+                        </td>
+
+                        <td class="actions">
+                            <a href="{{ path('admin_avis_details', {'id' : avis._id }) }}" class="action-edit">
+                                <img src="/images/pen.svg" width="16" height="16" alt="Modifier">
+                            </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center">
+                            Aucun avis disponible
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

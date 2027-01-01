@@ -1,0 +1,66 @@
+{% extends '@!EasyAdmin/layout.html.twig' %}
+
+{% block body_class %}ea-edit{% endblock %}
+
+{% block content_title %}Modération de l'avis{% endblock %}
+
+{% block page_actions %}
+    {{ form_widget(form.submit, {
+        'attr': {
+            'class': 'btn btn-primary action-save',
+            'form': 'form-modifier-avis'
+        }
+    }) }}
+{% endblock %}
+
+{% block main %}
+
+    {{ form_start(form, {
+        'attr': {
+            'id': 'form-modifier-avis',
+            'class': 'ea-edit-form'
+        }
+    }) }}
+
+    {{ form_errors(form) }}
+
+    <div class="row">
+        <div class="col-md-8">
+
+            <div class="form-group">
+                <label class="form-control-label">Titre du film :</label>
+                <input type="text" class="form-control" value="{{ titreFilm[avis.filmId] }}" readonly>
+            </div>
+
+            <div class="form-group">
+                <label class="form-control-label"> Note :</label>
+                <input type="text" class="form-control" value="{{ avis.note }} / 5" readonly>
+            </div>
+
+            <div class="form-group">
+                <label class="form-control-label">Commentaire</label>
+                <textarea class="form-control" rows="5" style="resize:none;" readonly>{{ avis.commentaire }}</textarea>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.statut, null, {
+                    'label_attr': {
+                        'class': 'form-control-label'
+                    }
+                }) }}
+
+                {{ form_widget(form.statut, {
+                    'attr': {
+                        'class': 'form-select'
+                    }
+                }) }}
+
+                {{ form_errors(form.statut) }}
+            </div>
+
+        </div>
+    </div>
+
+    {{ form_end(form) }}
+
+{% endblock %}

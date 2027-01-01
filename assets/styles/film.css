@@ -22,8 +22,8 @@
     min-width: 0;
 }
 
-.presentation_content p{
-    line-height: 1.5;
+.presentation_content p, .synopsis p{
+    line-height: 2;
 }
 
 .presentation_content span{
@@ -47,7 +47,37 @@
 .avis a{
     text-decoration: none;
     align-self: center;
+    margin-top: 4vh;
 }
+
+.avis_content{
+    display: flex;
+    flex-direction: column;
+    gap:2vh;
+}
+
+.avis_card{
+    padding: 4vh 5vw;
+    border:2px solid #fecc00;
+    border-radius: 10px;
+}
+
+.avis_card_note{
+    margin-bottom: 1vh;
+    display: flex;
+    gap: 0.3rem;
+}
+
+.avis_card_note img {
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.avis_card_commentaire{
+    line-height: 1.5;
+    text-align: justify;
+}
+
 
 @media (min-width: 1024px){
     .fiche_film{
@@ -64,5 +94,19 @@
 
     .presentation_content p{
         padding-bottom: 2vh;
+    }
+
+    .avis_content {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3vh 2vw;
+    }
+
+    .avis_card {
+        padding: 3vh 2vw;
+    }
+
+    .avis_card_commentaire {
+        overflow-wrap: anywhere;
     }
 }
