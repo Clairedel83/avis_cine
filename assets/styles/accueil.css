@@ -21,12 +21,20 @@
 }
 
 /* Trois cartes visibles, en tenant compte des deux espaces de 4vw */
-.carroussel img{
+.carroussel a{
     flex:0 0 calc((100% - 2 * var(--ecart)) / 3);
     min-width: 0;
     aspect-ratio: 2 / 3;
     scroll-snap-align: start;
     border-radius: 10px;
+    overflow: hidden;
+}
+
+.carroussel a img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 /* Boutons placés sous le carrousel. */
@@ -93,6 +101,7 @@
 .prochainement_affiche img{
     width: 40%;
     height: auto;
+    border-radius: 10px;
 }
 
 /* RESPONSIVE */
@@ -109,7 +118,7 @@
         margin-bottom: 6vh;
     }
 
-    .carroussel img {
+    .carroussel a {
         flex-basis: calc((100% - 4 * var(--ecart)) / 5);
     }
 

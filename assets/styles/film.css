@@ -75,7 +75,8 @@
 
 .avis_card_commentaire{
     line-height: 1.5;
-    text-align: justify;
+    text-align: left;
+    overflow-wrap: anywhere;
 }
 
 
@@ -104,9 +105,5 @@
 
     .avis_card {
         padding: 3vh 2vw;
-    }
-
-    .avis_card_commentaire {
-        overflow-wrap: anywhere;
     }
 }

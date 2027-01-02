@@ -63,13 +63,15 @@
                     </button>
 
                     <div class="menu-desktop">
-                        <button type="button" id="btn-menu" aria-label="Menu du compte">
+                        <button type="button" id="btn-menu" class="{{ app.user ? 'connecte' : '' }}" aria-label="Menu du compte">
+
                         {% if not app.user %}
-                            <img src="{{ asset('images/connexion_white.svg') }}" alt="Icône de connexion">
+                            <img src="{{ asset('images/connexion_white.svg') }}" alt="">
                             <p>Connexion</p>
                         {% else %}
-                            <img src="{{ asset('images/connexion_white.svg') }}" alt="Icône de connexion">
+                            <img src="{{ asset('images/connexion_black.svg') }}" alt="">
                         {% endif %}
+
                         </button>
                         
                         <ul class="sous-menu">
