@@ -1,3 +1,7 @@
+.all_films{
+    margin: 6vh 4vw;
+}
+
 /* grille sur 3 colonnes sur mobile */
 .grid{
     --ecart: clamp(8px, 2vw, 24px);

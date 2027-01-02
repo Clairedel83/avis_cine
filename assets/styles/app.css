@@ -94,7 +94,10 @@ header a,
 }
 
 .sous-menu a:hover {
-    color: #fecc00;
+    text-decoration: underline;
+    text-decoration-color: #fecc00;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
 }
 
 .menu:hover .sous-menu,
@@ -136,8 +139,8 @@ header a,
     background-color: white;
 }
 
-#btn-recherche-tel{
-    border:none;
+#btn-recherche-tel {
+    border: none;
     background-color: transparent;
 }
 
@@ -163,6 +166,20 @@ header a,
     font-family: "Montserrat", sans-serif;
 }
 
+#btn-menu.connecte {
+    background-color: transparent;
+    padding: 0;
+}
+
+#btn-menu.connecte img {
+    height: 1.5rem;
+}
+
+#btn-menu,
+.navigation button,
+.resultats a {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
 
 /* RECHERCHE */
 main {
@@ -199,11 +216,9 @@ main {
     height: 100%;
     width: 70%;
     border-radius: 20px;
-    outline:none;
     background-color: transparent;
     border: none;
 }
-
 
 #inputRecherche::placeholder {
     color: grey;
@@ -211,40 +226,40 @@ main {
     font-size: 1rem;
 }
 
-.resultats{
+.resultats {
     background-color: white;
     border-radius: 20px;
-    max-height:60vh;
+    max-height: 60vh;
     overflow-y: auto;
     width: 90%;
     margin-top: 2vh;
 }
 
-.resultats a{
+.resultats a {
     text-decoration: none;
     display: flex;
     padding: 2vh 4vw;
-    gap:2vw;
+    gap: 2vw;
 }
 
-.resultats a:hover{
+.resultats a:hover {
     background-color: rgba(0, 0, 0, 0.123);
 }
 
-.resultats-img img{
+.resultats-img img {
     height: 20vh;
     border-radius: 10px;
 }
 
-.resultats-content p{
-    color:rgb(85, 85, 85);
+.resultats-content p {
+    color: rgb(85, 85, 85);
     font-family: "Montserrat", sans-serif;
-    font-size:0.75rem;
+    font-size: 0.75rem;
     line-height: 1.5;
 }
 
-.resultats-content .resultats-titre{
-    font-size:0.95rem;
+.resultats-content .resultats-titre {
+    font-size: 0.95rem;
     font-weight: 800;
     color: black;
 }
@@ -365,6 +380,10 @@ h4 {
     color: #fecc00;
 }
 
+#btn-menu:not(.connecte):hover {
+    color: #fecc00;
+}
+
 /* -------------- LAYOUT--------------- */
 
 .ariane {
@@ -391,7 +410,49 @@ h4 {
     background-color: rgba(248, 74, 74, 0.425);
 }
 
+/* effet au survol */
+.carroussel a img,
+.grid a img {
+    transition: transform 0.3s ease;
+}
+
+.carroussel a,
+.grid a {
+    display: block;
+    overflow: hidden;
+    border-radius: 10px;
+    transition: box-shadow 0.3s ease;
+}
+
+/* Navigation au clavier */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid #252424;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 4px #fecc00;
+}
+
+.carroussel a:focus-visible {
+    outline: 3px solid #fecc00;
+    outline-offset: -5px;
+}
+
 /* RESPONSIVE */
+@media (hover: hover) {
+    .carroussel a:hover img,
+    .grid a:hover img {
+        transform: scale(1.04);
+    }
+
+    .carroussel a:hover,
+    .grid a:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+}
+
 @media (width >= 1024px) {
     /* section{
         margin: 8vh 4vw 30vh;
@@ -427,11 +488,32 @@ h4 {
         display: flex;
     }
 
-    .barre_recherche, .resultats{
+    .barre_recherche,
+    .resultats {
         width: 70%;
     }
 
-    .resultats-img img{
+    .resultats-img img {
         height: 12vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carroussel a:hover img,
+    .grid a:hover img {
+        transform: none;
+    }
+
+    .carroussel a,
+    .carroussel a img,
+    .grid a,
+    .grid a img,
+    .btn_jaune,
+    #btn-menu,
+    .navigation a,
+    .navigation button,
+    .sous-menu a,
+    .resultats a {
+        transition: none;
     }
 }
