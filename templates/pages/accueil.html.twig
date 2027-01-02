@@ -8,13 +8,12 @@
 
         <div class="carroussel" id="carroussel_affiches">
             {% for film in films %}
-                <img src="/uploads/{{ film.affiche }}" alt="{{ film.titre }}">
+                {% if film.prochainement == false %}
+                    <a href="{{ path('app_film', {slug : film.slug}) }}">
+                        <img src="/uploads/{{ film.affiche }}" alt="{{ film.titre }}">
+                    </a> 
+                {% endif %}
             {% endfor %}
-            {# <img src="{{ asset('images/affiches/michael.webp') }}" alt="Affiche du film Michael">
-            <img src="{{ asset('images/affiches/spider-man-brand-new-day.webp') }}" alt="Affiche du film Spiderman Brand New Day">
-            <img src="{{ asset('images/affiches/le-diable-s-habille-en-prada-2.webp') }}" alt="Affiche du film Le diable s'habille en prada 2">
-            <img src="{{ asset('images/affiches/toy-story-5.webp') }}" alt="Affiche du film Toy Story 5">
-            <img src="{{ asset('images/affiches/disclosure-day.webp') }}" alt="Affiche du film Disclosure Day"> #}
         </div>
 
         <div class="navigation">
